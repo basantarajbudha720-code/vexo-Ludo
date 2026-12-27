@@ -1,0 +1,233 @@
+package com.example.game
+
+/**
+ * Clean bilingual localization dictionary supporting English and Nepali (नेपाली).
+ */
+data class LocalizedStrings(
+    val appTitle: String,
+    val appSubtitle: String,
+    val resumeMatch: String,
+    val playVsBot: String,
+    val playVsBotSubtitle: String,
+    val passAndPlay: String,
+    val passAndPlaySubtitle: String,
+    val customMatch: String,
+    val customMatchSubtitle: String,
+    val rules: String,
+    val settings: String,
+    val setupTitle: String,
+    val quickPresets: String,
+    val players2: String,
+    val players3: String,
+    val players4: String,
+    val configureSeats: String,
+    val human: String,
+    val bot: String,
+    val off: String,
+    val houseRules: String,
+    val startMatch: String,
+    val tripleSixTitle: String,
+    val tripleSixDesc: String,
+    val bonusCaptureTitle: String,
+    val bonusCaptureDesc: String,
+    val autoMoveTitle: String,
+    val autoMoveDesc: String,
+    val soundTitle: String,
+    val hapticsTitle: String,
+    val languageTitle: String,
+    val tapDiceToRoll: String,
+    val rolling: String,
+    val botThinking: String,
+    val pickTokenToMove: String,
+    val movingToken: String,
+    val rollAgainSix: String,
+    val tripleSixForfeit: String,
+    val noValidMove: String,
+    val captureBonus: String,
+    val reachedHomeBonus: String,
+    val finishedRank: (Int) -> String,
+    val winnerTitle: String,
+    val matchPodium: String,
+    val playAgain: String,
+    val keepPlaying: String,
+    val backToMenu: String,
+    val leaveMatchTitle: String,
+    val leaveMatchDesc: String,
+    val stay: String,
+    val leave: String,
+    val restart: String,
+    val captures: String,
+    val sixes: String,
+    val turns: String,
+    val home: String,
+    val rulesHeader: String,
+    val ruleItems: List<Pair<String, String>>,
+    val playerDefaultName: (PlayerColor, PlayerType) -> String,
+    val turnSuffix: String,
+    val needTwoPlayers: String
+)
+
+object LudoStrings {
+    private val english = LocalizedStrings(
+        appTitle = "LUDO ROYAL",
+        appSubtitle = "Classic Tabletop Edition",
+        resumeMatch = "Resume Match",
+        playVsBot = "Play vs Bots",
+        playVsBotSubtitle = "You vs 3 smart AI players",
+        passAndPlay = "Pass & Play",
+        passAndPlaySubtitle = "2 to 4 players on one phone",
+        customMatch = "Custom Match",
+        customMatchSubtitle = "Mix humans, bots & rules",
+        rules = "Rules",
+        settings = "Settings",
+        setupTitle = "Match Setup",
+        quickPresets = "Quick Presets",
+        players2 = "2 Players",
+        players3 = "3 Players",
+        players4 = "4 Players",
+        configureSeats = "Choose Seats",
+        human = "Human",
+        bot = "Bot",
+        off = "Off",
+        houseRules = "House Rules",
+        startMatch = "START MATCH",
+        tripleSixTitle = "Triple-Six Forfeit",
+        tripleSixDesc = "Rolling three 6s in a row ends your turn",
+        bonusCaptureTitle = "Bonus Roll on Capture",
+        bonusCaptureDesc = "Capturing an opponent grants an extra roll",
+        autoMoveTitle = "Auto-Move Single Choice",
+        autoMoveDesc = "Move automatically when only 1 pawn can play",
+        soundTitle = "Sound Effects",
+        hapticsTitle = "Vibration Feedback",
+        languageTitle = "Language / भाषा",
+        tapDiceToRoll = "Tap dice to roll",
+        rolling = "Rolling...",
+        botThinking = "Thinking...",
+        pickTokenToMove = "Tap a glowing pawn",
+        movingToken = "Moving...",
+        rollAgainSix = "Six! Roll again",
+        tripleSixForfeit = "Three 6s! Turn forfeited",
+        noValidMove = "No legal moves",
+        captureBonus = "Captured! Bonus roll!",
+        reachedHomeBonus = "Home safe! Bonus roll!",
+        finishedRank = { rank ->
+            when (rank) {
+                1 -> "1st Place!"
+                2 -> "2nd Place!"
+                3 -> "3rd Place!"
+                else -> "Finished!"
+            }
+        },
+        winnerTitle = "Royal Champion!",
+        matchPodium = "Match Standings",
+        playAgain = "Play Again",
+        keepPlaying = "Keep Playing",
+        backToMenu = "Home Menu",
+        leaveMatchTitle = "Leave Match?",
+        leaveMatchDesc = "Your current board stays paused so you can resume anytime.",
+        stay = "Stay",
+        leave = "Leave",
+        restart = "Restart",
+        captures = "Captures",
+        sixes = "Sixes",
+        turns = "Turns",
+        home = "Home",
+        rulesHeader = "How to Play Ludo",
+        ruleItems = listOf(
+            "Start with a 6" to "Roll a 6 to release a pawn from your base yard onto your colored start square.",
+            "Bonus Rolls" to "Rolling a 6, capturing an opponent's pawn, or reaching HOME awards an extra turn.",
+            "Triple Six Rule" to "Rolling three 6s in a row cancels the turn (optional in Match Setup).",
+            "Safe Stars" to "Pawns sitting on gold star tiles or colored start tiles cannot be captured.",
+            "Winning" to "Race all 4 pawns clockwise into your home lane and land inside the center triangle with an exact roll."
+        ),
+        playerDefaultName = { color, type ->
+            if (type == PlayerType.BOT) "${color.englishName} Bot" else color.englishName
+        },
+        turnSuffix = "'s turn",
+        needTwoPlayers = "Enable at least 2 players"
+    )
+
+    private val nepali = LocalizedStrings(
+        appTitle = "लुडो रोयल",
+        appSubtitle = "क्लासिक बोर्ड खेल",
+        resumeMatch = "खेल जारी राख्नुहोस्",
+        playVsBot = "बोटसँग खेल्नुहोस्",
+        playVsBotSubtitle = "तपाईं र ३ स्मार्ट बोटहरू",
+        passAndPlay = "पास एन्ड प्ले",
+        passAndPlaySubtitle = "एउटै फोनमा २ देखि ४ जना",
+        customMatch = "कस्टम खेल",
+        customMatchSubtitle = "खेलाडी र नियम मिलाउनुहोस्",
+        rules = "नियम",
+        settings = "सेटिङ",
+        setupTitle = "खेल सेटअप",
+        quickPresets = "छिटो रोजाइ",
+        players2 = "२ खेलाडी",
+        players3 = "३ खेलाडी",
+        players4 = "४ खेलाडी",
+        configureSeats = "खेलाडी छान्नुहोस्",
+        human = "मानव",
+        bot = "बोट",
+        off = "बन्द",
+        houseRules = "खेल नियमहरू",
+        startMatch = "खेल सुरु गर्नुहोस्",
+        tripleSixTitle = "लगातार तीन ६ नियम",
+        tripleSixDesc = "लगातार तीन पटक ६ आएमा पालो सकिन्छ",
+        bonusCaptureTitle = "काटेमा बोनस पालो",
+        bonusCaptureDesc = "अर्काको गोटी काटेमा फेरि पासा हाल्न पाइन्छ",
+        autoMoveTitle = "एउटै चाल स्वतः सार्ने",
+        autoMoveDesc = "एक मात्र गोटी चल्न मिल्दा आफै सार्ने",
+        soundTitle = "आवाज प्रभाव",
+        hapticsTitle = "कम्पन प्रतिक्रिया",
+        languageTitle = "भाषा / Language",
+        tapDiceToRoll = "पासा थिच्नुहोस्",
+        rolling = "पासा घुम्दै...",
+        botThinking = "सोच्दै...",
+        pickTokenToMove = "चम्किएको गोटी छान्नुहोस्",
+        movingToken = "सार्दै...",
+        rollAgainSix = "६ आयो! फेरि हान्नुहोस्",
+        tripleSixForfeit = "तीन पटक ६! पालो गयो",
+        noValidMove = "कुनै चाल छैन",
+        captureBonus = "गोटी काटियो! बोनस पालो",
+        reachedHomeBonus = "घर पुग्यो! बोनस पालो",
+        finishedRank = { rank ->
+            when (rank) {
+                1 -> "पहिलो स्थान!"
+                2 -> "दोस्रो स्थान!"
+                3 -> "तेस्रो स्थान!"
+                else -> "समाप्त!"
+            }
+        },
+        winnerTitle = "विजेता!",
+        matchPodium = "खेल नतिजा",
+        playAgain = "फेरि खेल्नुहोस्",
+        keepPlaying = "जारी राख्नुहोस्",
+        backToMenu = "मुख्य मेनु",
+        leaveMatchTitle = "खेल छोड्ने हो?",
+        leaveMatchDesc = "तपाईंको खेल सुरक्षित रहनेछ र पछि फेरि खेल्न सकिन्छ।",
+        stay = "खेल्ने",
+        leave = "बाहिरिने",
+        restart = "पुनः सुरु",
+        captures = "काटेको",
+        sixes = "छक्का",
+        turns = "पालो",
+        home = "घर",
+        rulesHeader = "लुडो खेल्ने नियम",
+        ruleItems = listOf(
+            "६ आएमा निस्किने" to "आफ्नो घरबाट गोटी बाहिर निकाल्न पासामा ६ आउनु पर्छ।",
+            "बोनस पालो" to "६ आएमा, अर्काको गोटी काटेमा, वा गोटी घर पुगेमा फेरि पासा हान्न पाइन्छ।",
+            "तीन छक्का नियम" to "लगातार तीन पटक ६ आएमा पालो रद्द हुन्छ।",
+            "सुरक्षित तारा" to "तारा चिन्ह भएका र रङ्गिन सुरु कोठाका गोटी काटिँदैनन्।",
+            "जित्ने तरिका" to "चारवटै गोटी घडीको दिशामा घुमाएर ठ्याक्कै अङ्कले बीचको घरमा पुर्याउनुहोस्।"
+        ),
+        playerDefaultName = { color, type ->
+            if (type == PlayerType.BOT) "${color.nepaliName} बोट" else color.nepaliName
+        },
+        turnSuffix = " को पालो",
+        needTwoPlayers = "कम्तीमा २ खेलाडी राख्नुहोस्"
+    )
+
+    fun get(language: AppLanguage): LocalizedStrings = when (language) {
+        AppLanguage.EN -> english
+        AppLanguage.NE -> nepali
+    }
+}

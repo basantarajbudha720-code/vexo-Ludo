@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Ludo Royal</string>
+    <string name="cd_hero_board">Handcrafted royal wooden Ludo board with glossy pawns and ivory dice</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_sound_on">Mute sound</string>
+    <string name="cd_sound_off">Enable sound</string>
+    <string name="cd_rules">Game rules</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_restart">Restart match</string>
+    <string name="cd_dice">Roll dice</string>
+    <string name="cd_board">Ludo game board</string>
+    <string name="cd_language">Switch language</string>
+</resources>

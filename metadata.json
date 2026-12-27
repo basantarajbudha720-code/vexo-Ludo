@@ -1,0 +1,6 @@
+{
+  "name": "Ludo Royal",
+  "description": "Classic tabletop Ludo board game with smart bots, local pass-and-play, smooth animations, and English/Nepali support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
